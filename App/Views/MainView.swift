@@ -78,7 +78,9 @@ struct MainView: View {
             // The findings sidebar takes a quarter of the window (issue #26 follow-up).
             // A task field open full size covers all of it (issue #40).
             GeometryReader { geometry in
-            let quarter = max(280, geometry.size.width / 4)
+            // An open finding is being edited: its text runs 9 to 15 lines in
+            // saved reviews, so the sidebar grows 25% while it is open (issue #50).
+            let quarter = max(280, geometry.size.width / 4) * (controller.selectedFindingID == nil ? 1 : SessionController.editingExpansion)
             HSplitView {
                 FileTreeView(controller: controller)
                     .frame(minWidth: UIScale.size(170), idealWidth: UIScale.size(230), maxWidth: UIScale.size(300))

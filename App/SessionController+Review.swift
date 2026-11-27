@@ -463,6 +463,10 @@ extension SessionController {
         }
     }
 
+    /// How much the findings sidebar and the finding sheet grow while a
+    /// finding is edited (issue #50).
+    static let editingExpansion: CGFloat = 1.25
+
     // MARK: - Autosave and backup (issue #49)
 
     static let autosaveInterval: Duration = .seconds(30)

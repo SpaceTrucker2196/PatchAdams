@@ -392,7 +392,7 @@ struct FindingForm: View {
                         .padding(.horizontal, 4).padding(.vertical, 2)
                 }
                 .codeEditorStyle(invalid: false)
-                .frame(minHeight: UIScale.size(160), maxHeight: UIScale.size(360))
+                .frame(minHeight: UIScale.size(160 * SessionController.editingExpansion), maxHeight: UIScale.size(360 * SessionController.editingExpansion))
                 Text(String(localized: "Correctness note (parked, not a quality label)")).font(.ui(.callout)).foregroundStyle(.secondary)
                 ProseTextView(text: binding.finding.note, font: .ui(.body), singleLine: true)
                     .prosePlaceholder(String(localized: "Note"), shown: draft.finding.note.isEmpty)
@@ -409,7 +409,7 @@ struct FindingForm: View {
                 }
             }
             .padding(16)
-            .frame(width: min(UIScale.size(680), ScreenFit.visibleSize.width - 40))
+            .frame(width: min(UIScale.size(680 * SessionController.editingExpansion), ScreenFit.visibleSize.width - 40))
             .background(Color(nsColor: SpacetruckerPalette.gutterBackground).opacity(0.5))
         }
     }
