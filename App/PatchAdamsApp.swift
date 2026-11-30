@@ -21,6 +21,9 @@ struct PatchAdamsApp: App {
         WindowGroup(id: SessionActions.mainWindowID) {
             MainView(controller: controller, updates: updates)
                 .frame(minWidth: 1000, minHeight: 640)
+                // A file opened from Finder goes to this window; without
+                // this, SwiftUI opens a second one for it (issue #51).
+                .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
         }
         .windowResizability(.contentMinSize)
         .commands { SessionCommands(controller: controller) }
@@ -34,6 +37,13 @@ struct PatchAdamsApp: App {
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationWillFinishLaunching(_ notification: Notification) {
         if let icon = NSImage(named: "AppIcon") { NSApp.applicationIconImage = icon }
+    }
+
+    /// A session double-clicked in Finder, dropped on the Dock icon or
+    /// picked from Open Recent (issue #51). Without this the app came to
+    /// the front and opened nothing.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        if let url = urls.first(where: { $0.pathExtension == "patchadam" }) { SessionActions.openFromSystem(url) }
     }
 
     /// One review window: closing it quits, so the app is never left

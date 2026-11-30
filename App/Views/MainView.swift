@@ -21,6 +21,7 @@ struct MainView: View {
         .scaledInterface()
         .navigationTitle(controller.sessionTitle)
         .onAppear {
+            SessionActions.attach(controller)
             updates.checkIfDue()
             #if DEBUG
             DebugHooks.run(controller, updates: updates)

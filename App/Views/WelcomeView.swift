@@ -311,6 +311,26 @@ enum SessionActions {
 
     static func storeWindowOpener(_ action: OpenWindowAction) { openWindow = action }
 
+    /// The controller a Finder double-click or Open Recent opens into
+    /// (issue #51), and the file asked for before the window was up.
+    private static weak var controller: SessionController?
+    private static var pendingSession: URL?
+
+    static func attach(_ controller: SessionController) {
+        self.controller = controller
+        if let url = pendingSession {
+            pendingSession = nil
+            controller.open(sessionURL: url)
+        }
+    }
+
+    /// Open a `.patchadam` file the system handed the app.
+    static func openFromSystem(_ url: URL) {
+        guard let controller else { pendingSession = url; return }
+        controller.open(sessionURL: url)
+        ensureMainWindow()
+    }
+
     /// Bring the review window forward, or open it when there is none:
     /// after New Session, and once after launch (issue #32).
     static func ensureMainWindow() {
