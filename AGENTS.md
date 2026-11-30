@@ -6,7 +6,7 @@ the pattern and autonomy contract in `docs/dark-factory.md`.
 
 ## What Patch Adams is
 
-A native macOS app that shows two to four patches against one code
+A native macOS app that shows one to four patches against one code
 base side by side, locates the same region across them, lets any
 column be the golden reference, and exports findings with generated
 `filename Lstart:Lend` references. Charter: `MISSION.md`. Full spec,
