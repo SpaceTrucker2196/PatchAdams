@@ -2,7 +2,7 @@ import SwiftUI
 import SessionModel
 import UniformTypeIdentifiers
 
-/// Shown until the reviewer has a base, two to four patches, and has
+/// Shown until the reviewer has a base, one to four patches, and has
 /// confirmed their order (FR-1, FR-2; issue #22). Patches fill the
 /// slots in order — the first is A, then B, C, D — and can be moved
 /// before the order is confirmed; after that a label means the same
@@ -24,11 +24,11 @@ struct WelcomeView: View {
                     .frame(width: UIScale.size(96), height: UIScale.size(96))
                     .accessibilityHidden(true)
                 Text(String(localized: "Patch Adams")).font(.ui(.largeTitle)).bold()
-                Text(String(localized: "Two to four patches against one base, side by side."))
+                Text(String(localized: "One to four patches against one base, side by side."))
                     .foregroundStyle(.secondary)
 
                 step(1, String(localized: "Choose the base — or build it from the patches"), done: controller.base != nil) { baseStep }
-                step(2, String(localized: "Add patches in order: A, B, C, D"), done: controller.columns.count >= 2) { patchSlots }
+                step(2, String(localized: "Add patches in order: A, B, C, D"), done: !controller.columns.isEmpty) { patchSlots }
                 step(3, String(localized: "Confirm the patch order"), done: false) { confirmStep }
 
                 if let message = controller.errorMessage {
@@ -183,7 +183,7 @@ struct WelcomeView: View {
 
     private var confirmStep: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if controller.columns.count >= 2 {
+            if !controller.columns.isEmpty {
                 Text(String(localized: "These letters stay with these patches for the whole review, in findings, ranks and the export."))
                     .font(.ui(.callout)).foregroundStyle(.secondary)
                 Text(controller.columns.enumerated().map { "\(Self.labels[$0.offset]) = \($0.element.sourceName)" }.joined(separator: "   "))
@@ -201,7 +201,7 @@ struct WelcomeView: View {
                 .keyboardShortcut(.defaultAction)
                 .controlSize(.large)
             } else {
-                Text(String(localized: "Add at least two patches."))
+                Text(String(localized: "Add at least one patch."))
                     .font(.ui(.callout)).foregroundStyle(.secondary)
             }
         }
@@ -217,7 +217,7 @@ struct OnboardingView: View {
 
     private var pages: [(icon: String, title: String, text: String)] {[
         ("hand.wave", String(localized: "Welcome to Patch Adams"),
-         String(localized: "Compare two to four patches that each try to solve the same task, side by side, and write down what is wrong with each one.")),
+         String(localized: "Compare up to four patches that each try to solve the same task, side by side, and write down what is wrong with each one. One patch alone works too.")),
         ("folder", String(localized: "1. Choose the base"),
          String(localized: "The base is the code before any patch: a project folder, a .zip or .tar.gz archive, or a git revision. Only have the patches? That is fine: press Build Base from Patches, or just Confirm — it builds one for you.")),
         ("square.stack.3d.up", String(localized: "2. Add patches in order"),
@@ -358,7 +358,7 @@ enum SessionActions {
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = true
         panel.allowedContentTypes = [UTType(filenameExtension: "patch") ?? .plainText, UTType(filenameExtension: "diff") ?? .plainText, .plainText]
-        panel.message = String(localized: "Choose two to four unified diff files")
+        panel.message = String(localized: "Choose one to four unified diff files")
         panel.directoryURL = downloads
         if panel.runModal() == .OK {
             for url in panel.urls { controller.addPatch(url: url) }

@@ -219,7 +219,8 @@ final class SessionController {
     /// The review opens only once the reviewer confirms which patch is
     /// A, B, C and D (issue #22): labels are fixed for the session.
     var hasSession: Bool { readyToConfirm && orderConfirmed }
-    var readyToConfirm: Bool { base != nil && columns.count >= 2 }
+    /// One patch is enough (issue #52, D14): the same review, with no other column to compare.
+    var readyToConfirm: Bool { base != nil && !columns.isEmpty }
     var orderConfirmed = false
     var showOnboarding = false
     static let onboardingShownKey = "onboardingShown"
@@ -259,7 +260,8 @@ final class SessionController {
     func useSyntheticBase() {
         do {
             let files = try SyntheticBase.merged(for: columns.map(\.patch))
-            base = InMemoryBase(label: String(localized: "synthetic base from \(columns.count) patches"),
+            base = InMemoryBase(label: columns.count == 1 ? String(localized: "synthetic base from 1 patch")
+                                                                : String(localized: "synthetic base from \(columns.count) patches"),
                                 texts: Dictionary(uniqueKeysWithValues: files.map { ($0.path, $0.text) }))
             reapplyAll()
         } catch {

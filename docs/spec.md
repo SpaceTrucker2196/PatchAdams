@@ -10,7 +10,7 @@ The current tool is a web page with one tab per implementation. The reviewer fli
 
 **In scope**
 
-- Load one base revision and 2 to 4 unified-diff patches that apply to it.
+- Load one base revision and 1 to 4 unified-diff patches that apply to it. One patch is a review with nothing to compare (D14).
 - Show the patches in parallel columns, aligned by file and by hunk.
 - Select text in one column and locate the matching region in the other columns. Show the differences between them. Say when a patch has no matching change.
 - Mark any column as the golden patch. Show every other column as a diff against it.
@@ -65,7 +65,7 @@ Every feature in this spec uses the terms below. Use them in the UI, the code, a
 | Term | Meaning |
 | --- | --- |
 | Base | The code base all patches apply to: a git revision, a directory, or a tarball. All line numbers in the "before" side refer to the base. |
-| Session | One base plus 2 to 4 patches, the reviewer's findings, and the ranking. Saved as one file. |
+| Session | One base plus 1 to 4 patches, the reviewer's findings, and the ranking. Saved as one file. |
 | Patch | One unified diff (`git diff` or `git format-patch` output). Also called an implementation. Has a label (A, B, C, D) and a source file name. |
 | Column | The on-screen view of one patch. Columns can be reordered, hidden, and relabeled. |
 | File view | The full post-patch content of one file in one column, with added, removed, and unchanged lines marked. Not just the hunks. |
@@ -88,7 +88,7 @@ Requirements are numbered FR-n and grouped by feature. "Must" items are required
 **Loading a session**
 
 - FR-1 (must) Open a base from a local git repository at a chosen revision, from a plain directory, or from a `.tar`/`.zip` archive.
-- FR-2 (must) Add 2 to 4 patch files by file picker, by drag and drop onto the window, or by paste. Accept `git diff` and `git format-patch` output, including binary and rename headers.
+- FR-2 (must) Add 1 to 4 patch files by file picker, by drag and drop onto the window, or by paste. Accept `git diff` and `git format-patch` output, including binary and rename headers.
 - FR-3 (must) Apply each patch to the base in memory (not on disk) and report, per patch, which files applied cleanly, with fuzz, or failed. A failed file stays visible with its raw hunks and a warning.
 - FR-4 (must) Show the patch source file name next to its label (A, B, C, D) everywhere a label appears. Confusing which label is which patch must not be possible.
 - FR-5 (should) Load a session file that restores base, patches, column order, golden choice, findings, and ranking.

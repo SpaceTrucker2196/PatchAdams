@@ -4,7 +4,8 @@
 
 Patch Adams is a native macOS app for one reviewer who must compare two
 to four candidate patches against the same code base and pick the
-best one for a pull request, with a written record of why. It shows
+best one for a pull request, with a written record of why. One patch
+alone can be reviewed the same way (D14). It shows
 the patches in parallel columns aligned by file and hunk, locates the
 same region across patches, lets any column be the golden reference,
 and keeps findings anchored to `filename Lstart:Lend` references that

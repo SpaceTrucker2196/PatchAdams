@@ -166,6 +166,15 @@ final class SessionModelTests: XCTestCase {
 
     // MARK: - Markdown export (FR-32, D5)
 
+    func testMarkdownExportOfOnePatchSaysOnePatch() {
+        var session = Self.sample()
+        session.columns = [session.columns[0]]
+        session.findings = Array(session.findings.filter { $0.label == "A" && !$0.notFlagged }.prefix(1))
+        XCTAssertEqual(session.findings.count, 1)
+        let md = MarkdownExport.render(session, date: Date(timeIntervalSince1970: 1_790_000_000))
+        XCTAssertTrue(md.contains("_1 patch · 1 finding · 2026-09-21_"), md)
+    }
+
     func testMarkdownExportMatchesTheWriteUpShape() {
         let md = MarkdownExport.render(Self.sample(), date: Date(timeIntervalSince1970: 1_790_000_000))
         let expected = """

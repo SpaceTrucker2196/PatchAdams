@@ -13,7 +13,9 @@ public enum MarkdownExport {
         let name = session.name.isEmpty ? "Patch review" : session.name
         out.append("# \(name)")
         out.append("")
-        out.append("_\(session.columns.count) patches · \(session.findings.filter { !$0.notFlagged }.count) findings · \(Self.dateFormatter.string(from: date))_")
+        // A session may hold one patch (D14), so the counts take a singular.
+        let patches = session.columns.count, flaggedCount = session.findings.filter { !$0.notFlagged }.count
+        out.append("_\(patches) \(patches == 1 ? "patch" : "patches") · \(flaggedCount) \(flaggedCount == 1 ? "finding" : "findings") · \(Self.dateFormatter.string(from: date))_")
         out.append("")
 
         if !session.request.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {

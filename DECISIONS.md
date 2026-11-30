@@ -26,6 +26,7 @@ next agent will cheerfully rebuild them.
 | D11 | 2026-11-11 | A session saves as one `.patchadam` file (JSON: the session plus every patch's text); folder packages from before still open | adopted | issue #27; `SessionModelTests.testSessionSavesAsOneFileWithEveryPatchAndReadsBack`, `testFolderPackageSavedBeforeD11StillOpens` | the directory package (spec "Persistence") |
 | D12 | 2026-11-17 | One network call: a once-a-day check of GitHub's latest release, on by default, off in Settings; MISSION §2 amended | adopted | issue #35; `App/UpdateCheck.swift`; `ReleaseVersionTests` | MISSION §2's "no network access at any time" |
 | D13 | 2026-11-25 | Sessions autosave every 30 s, on leaving the app, on quit and before New Session/Open; the first write of a file in each run first copies it to `<name> (backup).patchadam`; a never-saved session autosaves to `~/Library/Application Support/PatchAdams/Autosave/` | adopted | issue #49; `SessionModelTests.testBackupCopiesTheSavedFileBesideIt` | ⌘S as the only save |
+| D14 | 2026-11-30 | A session may hold one patch: FR-2 is 1 to 4 patches; the review, findings, rank, save and export work the same | adopted | issue #52; `SessionModelTests.testMarkdownExportOfOnePatchSaysOnePatch` | the 2-patch minimum (spec FR-2, MISSION "What this is") |
 
 `status` is one of:
 
@@ -317,3 +318,20 @@ seconds, so a backup taken before each write would hold only the last
 **Refused.** A backup before every write (see Why). Keeping many dated
 backups: one per file is enough to undo a run, and the folder of
 review files stays readable.
+
+## D14 — one patch is a session
+
+**Decision.** A session needs one to four patches, not two to four.
+With one patch the window is the same: the file tree, one column, the
+findings sidebar, the ranking block and the export. The comparison
+panel and golden have nothing to compare and stay empty. MISSION.md
+and FR-2 are amended to say so.
+
+**Why.** The owner asked for it (issue #52): "it should also work if
+you only have one patch". A reviewer with a single patch still wants
+the reading view, findings with generated line references, autosave
+and the write-up; the only thing that stopped it was a `>= 2` check
+on the opening screen.
+
+**Not changed.** `patchadam compare` in the CLI still takes two or
+more patches: comparing one patch with nothing has no output.

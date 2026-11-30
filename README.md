@@ -2,7 +2,7 @@
 
 # Patch Adams
 
-A native macOS app for comparing two to four patches against one code
+A native macOS app for comparing up to four patches against one code
 base, side by side, so a reviewer can pick the best patch for a pull
 request and write down why.
 
@@ -57,7 +57,7 @@ this work?* on the opening screen brings it back.
    **Only have the patches?** Click *Build Base from Patches*, or skip
    it: step 3 builds one for you. Every line any patch shows is used;
    the rest is left out.
-2. **Add two to four patches**: drop `.patch` or `.diff` files on the
+2. **Add one to four patches**: drop `.patch` or `.diff` files on the
    window, click *Add Patches…*, or paste a diff with ⌘⌥V. They fill
    the slots **A, B, C, D** in order; the arrows change the order.
 3. **Confirm the order.** The screen lists `A = …  B = …`; the letters
