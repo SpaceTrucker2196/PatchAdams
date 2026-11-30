@@ -47,3 +47,4 @@ whole ledger: `ledger.py --energy-total`.
 | 727312b | 2026-11-24T15:05:53Z | claude-opus-5-5 | 82 | 23926 | 3420697 | 153338 | 2.3897 | Finding sheets fit the screen (#48) |
 | 33ff5b7 | 2026-11-25T16:36:31Z | claude-opus-5-5 | 174 | 45441 | 10420763 | 266647 | 5.1268 | Autosave the session and keep a backup file (#49) |
 | e797079 | 2026-11-27T15:43:33Z | claude-fable-5-2,claude-opus-5-5 | 66 | 13671 | 4826068 | 293230 | 7.4206 | Open finding gets 25% more room (#50) |
+| f333901 | 2026-11-30T15:23:00Z | claude-fable-5-2 | 72 | 20288 | 6003142 | 376537 | 10.0466 | Open a session from Finder and Open Recent (#51) |
