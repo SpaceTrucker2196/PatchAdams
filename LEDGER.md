@@ -49,3 +49,4 @@ whole ledger: `ledger.py --energy-total`.
 | e797079 | 2026-11-27T15:43:33Z | claude-fable-5-2,claude-opus-5-5 | 66 | 13671 | 4826068 | 293230 | 7.4206 | Open finding gets 25% more room (#50) |
 | f333901 | 2026-11-30T15:23:00Z | claude-fable-5-2 | 72 | 20288 | 6003142 | 376537 | 10.0466 | Open a session from Finder and Open Recent (#51) |
 | 8b3ae04 | 2026-11-30T16:41:03Z | claude-fable-5-2 | 60 | 13860 | 5357409 | 405936 | 10.1517 | A session may hold one patch (#52) |
+| 661bee9 | 2026-11-30T16:49:24Z | claude-fable-5-2 | 12 | 2862 | 1219299 | 3896 | 0.5260 | AGENTS.md: a session holds one to four patches (D14) |
