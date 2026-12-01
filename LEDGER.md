@@ -50,3 +50,4 @@ whole ledger: `ledger.py --energy-total`.
 | f333901 | 2026-11-30T15:23:00Z | claude-fable-5-2 | 72 | 20288 | 6003142 | 376537 | 10.0466 | Open a session from Finder and Open Recent (#51) |
 | 8b3ae04 | 2026-11-30T16:41:03Z | claude-fable-5-2 | 60 | 13860 | 5357409 | 405936 | 10.1517 | A session may hold one patch (#52) |
 | 661bee9 | 2026-11-30T16:49:24Z | claude-fable-5-2 | 12 | 2862 | 1219299 | 3896 | 0.5260 | AGENTS.md: a session holds one to four patches (D14) |
+| 6e6b7ba | 2026-12-01T18:10:33Z | claude-fable-5-2,claude-opus-5-5 | 76 | 21092 | 3786614 | 741716 | 7.3507 | Window title says "1 patch" for one patch (closes #53); includes opening feather |
