@@ -241,7 +241,8 @@ final class SessionController {
     var sessionTitle: String {
         guard base != nil || !columns.isEmpty else { return String(localized: "Patch Adams") }
         if !sessionName.isEmpty { return sessionName }
-        return "\(baseDescription) — \(columns.count) " + String(localized: "patches")
+        let noun = columns.count == 1 ? String(localized: "patch") : String(localized: "patches")
+        return "\(baseDescription) — \(columns.count) \(noun)"
     }
 
     // MARK: - Loading (FR-1, FR-2)
